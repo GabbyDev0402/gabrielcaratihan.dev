@@ -63,25 +63,3 @@ button:not(:disabled) { cursor: pointer; }
 .viewer-image.enlarged {touch-action:auto}
 .viewer-image.enlarged img {width:max(150%,1050px);max-width:none;height:auto}
 @media (max-height:440px) { .viewer-layout>p {display:none}.viewer-layout {gap:.25rem;padding:.25rem 1rem;grid-template-rows:auto minmax(0,1fr) auto} }
-.workflow-preview {
-  background: linear-gradient(145deg, #eef2ff, #f8fafc);
-  color: #1e1b4b;
-  padding: clamp(1rem, 3vw, 2rem);
-  width: 100%;
-  text-align: left;
-}
-.workflow-label {
-  color: #4338ca;
-  font-size: .72rem;
-  font-weight: 700;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-}
-.workflow-title { font-size: clamp(1.12rem, 2vw, 1.55rem); font-weight:700; margin: .25rem 0 .75rem; }
-.workflow-preview ol { list-style: decimal; padding-inline-start: 1.35rem; font-size: .88rem; }
-.workflow-preview li { padding: .3rem 0; }
-.viewer .workflow-preview { border-radius: .875rem; margin: auto; max-width: 55rem; }
-.viewer .workflow-preview ol { font-size: 1rem; }
-.viewer .enlarged .workflow-preview { font-size: 1.25rem; }
-.viewer .enlarged .workflow-title { font-size: 1.9rem; }
-.viewer .enlarged .workflow-preview ol { font-size: 1.3rem; }

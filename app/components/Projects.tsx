@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowRight, ChevronLeft, ChevronRight, Maximize2, X } from "lucide-react";
 import { studies, type CaseStudy } from "./studies";
 
-import WorkflowPreview from "./WorkflowPreview";
+const asset = (id: string) => "/images/showcase/" + id + ".webp";
 
 function CaseDialog({study, close}: { study: CaseStudy; close: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null);
@@ -47,11 +47,12 @@ function CaseDialog({study, close}: { study: CaseStudy; close: () => void }) {
                 <span className="text-indigo-600 mr-3">0{i+1}</span>{step.title}
               </h3>
               <p className="text-slate-700 leading-relaxed">{step.body}</p>
+              {step.image === "attendance" && <img src={asset("roll-controls")} alt="Roll call options: Present, Late, Excused and Absent" className="max-w-full rounded-lg" width={365} height={52} />}
               <figure>
-                <button type="button" aria-label={"Enlarge workflow example: " + step.title}
+                <button type="button" aria-label={"Enlarge screenshot: " + step.title}
                   className="w-full block relative rounded-xl overflow-hidden border border-slate-200 hover:border-indigo-500 cursor-zoom-in"
                   onClick={() => {setIndex(i);setZoom(false);viewer.current?.showModal();}}>
-                  <WorkflowPreview id={step.image} />
+                  <img src={asset(step.image)} alt={step.title} className="w-full" loading={i === 0 ? "eager" : "lazy"} decoding="async" />
                   <span className="absolute right-1 bottom-1 rounded-lg p-2 bg-slate-950/80 text-white"><Maximize2 size={16}/></span>
                 </button>
                 <figcaption className="mt-2 text-sm text-slate-600">{step.caption}</figcaption>
@@ -69,23 +70,23 @@ function CaseDialog({study, close}: { study: CaseStudy; close: () => void }) {
           </div>
         </div>
       </div>
-      <dialog ref={viewer} className="viewer" aria-label="Workflow viewer"
+      <dialog ref={viewer} className="viewer" aria-label="Screenshot viewer"
         onKeyDown={e=>{if(e.key==="ArrowLeft")advance(-1);if(e.key==="ArrowRight")advance(1);}}>
         <div className="viewer-layout">
           <div className="flex justify-between items-center gap-3">
             <p className="font-semibold" aria-live="polite">{index+1} / {steps.length} · {current.title}</p>
-            <button className="case-icon" aria-label="Close workflow viewer" onClick={()=>viewer.current?.close()}><X/></button>
+            <button className="case-icon" aria-label="Close screenshot" onClick={()=>viewer.current?.close()}><X/></button>
           </div>
           <div key={current.image} className={"viewer-image" + (zoom ? " enlarged" : "")}
             onTouchStart={e=>{const t=e.touches[0];start.current=e.touches.length===1?[t.clientX,t.clientY]:null;}}
             onTouchEnd={e=>{if(zoom || !start.current)return;const t=e.changedTouches[0],dx=t.clientX-start.current[0],dy=t.clientY-start.current[1];start.current=null;if(Math.abs(dx)>55 && Math.abs(dx)>Math.abs(dy))advance(dx<0?1:-1);}}>
-            <WorkflowPreview id={current.image} />
+            <img alt={current.title} src={asset(current.image)} />
           </div>
           <p className="text-sm text-slate-200">{current.caption}</p>
           <div className="flex items-center justify-center gap-5">
-            <button className="case-icon" aria-label="Previous workflow" onClick={()=>advance(-1)}><ChevronLeft /></button>
+            <button className="case-icon" aria-label="Previous screenshot" onClick={()=>advance(-1)}><ChevronLeft /></button>
             <button className="min-w-24 py-3 font-medium" aria-pressed={zoom} onClick={()=>setZoom(!zoom)}>{zoom ? "Fit to screen" : "Zoom in"}</button>
-            <button className="case-icon" aria-label="Next workflow" onClick={()=>advance(1)}><ChevronRight /></button>
+            <button className="case-icon" aria-label="Next screenshot" onClick={()=>advance(1)}><ChevronRight /></button>
           </div>
         </div>
       </dialog>
@@ -106,7 +107,7 @@ export default function Projects() {
           {studies.map(study=>(
             <article key={study.id} className="flex flex-col rounded-2xl bg-white border border-slate-200 shadow-sm overflow-hidden">
               <button onClick={()=>setActive(study)} aria-label={"Preview "+study.title}>
-                <WorkflowPreview id={study.cover} />
+                <img src={asset(study.cover+"-thumb")} width="720" height="405" loading="lazy" alt="" className="w-full border-b border-slate-200"/>
               </button>
               <div className="p-6 flex flex-col flex-1 gap-3">
                 <p className="uppercase tracking-wider text-xs text-indigo-700 font-semibold">{study.category}</p>

@@ -34,7 +34,7 @@ export const studies: CaseStudy[] = [
         title: "Take attendance and log the lesson",
         body: "A teacher picks the session date and marks each student present, late, excused or absent. On a full day, one click marks everyone present. Teachers can then adjust exceptions, record late minutes and save the lesson topic, pages and vocabulary with the register.",
         image: "attendance",
-        caption: "Roll call statuses feed the session summary while the teacher records the lesson.",
+        caption: "The roster is filtered for privacy. The session summary stays visible while the teacher records the lesson.",
       },
       {
         title: "Turn daily entries into monthly reports",
@@ -52,7 +52,7 @@ export const studies: CaseStudy[] = [
         title: "Plan lessons and review student work",
         body: "Teachers paste a weekly plan from a spreadsheet, mark days without class and export multiple weeks to Excel. For written work, a split view places the submission next to a rubric and comments. Assessment scores feed the weighted trimester gradebook.",
         image: "planner",
-        caption: "The IB weekly planner accepts tables from Sheets, Excel and Docs.",
+        caption: "The IB weekly planner accepts tables from Sheets, Excel and Docs. A blank plan is shown here.",
       },
     ],
     stack: ["React", "Vite", "Tailwind CSS", "Firebase Auth", "Firestore", "Cloudflare Workers", "R2", "ExcelJS", "Gemini"],
