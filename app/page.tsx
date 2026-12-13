@@ -1,5 +1,5 @@
 import Hero from "./components/Hero";
-import WorkflowProblems from "./components/WorkflowProblems";
+import Services from "./components/WorkflowProblems";
 import Projects from "./components/Projects";
 import WhyHireMe from "./components/WhyHireMe";
 import About from "./components/About";
@@ -9,8 +9,8 @@ export default function Home() {
   return (
     <div className="flex flex-col space-y-0">
       <Hero />
-      <WorkflowProblems />
       <Projects />
+      <Services />
       <WhyHireMe />
       <About />
       <Contact />

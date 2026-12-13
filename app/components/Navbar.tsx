@@ -23,18 +23,18 @@ export default function Navbar() {
                 Gabriel Caratihan
               </span>
               <span className="text-[10px] font-semibold text-indigo-600 tracking-wide uppercase -mt-0.5">
-                Business Automation Engineer
+                Web Development &amp; Automation
               </span>
             </div>
           </a>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden md:flex items-center gap-7">
+          <nav className="hidden lg:flex items-center gap-7">
             <a
               href="#problems"
               className="text-sm font-medium text-slate-600 hover:text-indigo-600 transition-colors"
             >
-              Problems I Solve
+              Services
             </a>
             <a
               href="#projects"
@@ -57,7 +57,7 @@ export default function Navbar() {
           </nav>
 
           {/* Action Button */}
-          <div className="hidden md:flex items-center gap-3">
+          <div className="hidden lg:flex items-center gap-3">
             <a
               href="/Gabriel_Caratihan_Resume.pdf"
               download="Gabriel_Caratihan_Resume.pdf"
@@ -70,17 +70,17 @@ export default function Navbar() {
               href="#contact"
               className="inline-flex items-center justify-center px-4 py-2 text-xs font-bold uppercase tracking-wider text-white bg-indigo-600 rounded-lg hover:bg-indigo-700 active:bg-indigo-800 shadow-sm shadow-indigo-500/20 transition-all focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 focus:outline-hidden"
             >
-              Book a Free Review
+              Discuss a Project
             </a>
           </div>
 
           {/* Mobile menu button */}
-          <div className="flex md:hidden">
+          <div className="flex lg:hidden">
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               type="button"
               className="p-2 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 focus:outline-hidden"
-              aria-label="Toggle navigation menu"
+              aria-label="Toggle navigation menu" aria-expanded={mobileMenuOpen}
             >
               {mobileMenuOpen ? (
                 <X className="w-6 h-6" />
@@ -94,13 +94,13 @@ export default function Navbar() {
 
       {/* Mobile Menu Dropdown */}
       {mobileMenuOpen && (
-        <div className="md:hidden glass-card border-b border-slate-200 px-4 pt-2 pb-6 space-y-2 animate-in slide-in-from-top duration-200">
+        <div className="lg:hidden glass-card border-b border-slate-200 px-4 pt-2 pb-6 space-y-2 animate-in slide-in-from-top duration-200">
           <a
             href="#problems"
             onClick={() => setMobileMenuOpen(false)}
             className="block px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:text-indigo-600 hover:bg-indigo-50/50"
           >
-            Problems I Solve
+            Services
           </a>
           <a
             href="#projects"
@@ -137,7 +137,7 @@ export default function Navbar() {
               onClick={() => setMobileMenuOpen(false)}
               className="w-full text-center px-4 py-2.5 text-sm font-bold text-white bg-indigo-600 rounded-lg hover:bg-indigo-700 shadow-sm"
             >
-              Book a Free Workflow Review
+              Discuss a Project
             </a>
           </div>
         </div>

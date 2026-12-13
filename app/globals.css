@@ -34,3 +34,54 @@
     linear-gradient(to right, rgba(203, 213, 225, 0.25) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(203, 213, 225, 0.25) 1px, transparent 1px);
 }
+
+html { scroll-padding-top: 5rem; }
+body:has(dialog[open]) { overflow: hidden; }
+button:not(:disabled) { cursor: pointer; }
+.inquiry label { font-size: .94rem; font-weight: 600; }
+.inquiry label:not(.flex) { display: block; min-width: 0; }
+.inquiry input:not([type=checkbox],[hidden],[type=hidden]), .inquiry textarea {
+  background: #f8fafc; border: 1px solid #cbd5e1; border-radius: .75rem;
+  font: 400 1rem/1.5 system-ui; display:block; padding:.75rem; margin-top:.4rem; width:100%;
+}
+.inquiry input[type=checkbox] { width:1.15rem; height:1.15rem; accent-color:#4338ca }
+.inquiry input:focus, .inquiry textarea:focus { outline:2px solid #4f46e5; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior:auto !important; }
+  * { transition-duration:0s !important; animation:none !important; }
+}
+.case-dialog,.viewer { padding:0; border:0; margin:auto; overscroll-behavior:contain; }
+.case-dialog { width:min(940px,96vw); max-height:92dvh; border-radius:1rem; color:#0f172a; background:#fff; }
+.case-dialog::backdrop,.viewer::backdrop {background:rgba(2,6,23,.78)}
+.case-dialog:has(.viewer[open]) {overflow:hidden}
+.case-icon {display:grid; place-items:center; width:44px; height:44px; flex:none; border:1px solid #94a3b855; border-radius:50%}
+.case-icon:hover {background:#94a3b827}
+.viewer {width:100vw; max-width:100vw; max-height:100dvh; background:#0b1225; color:white}
+.viewer-layout {height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;gap:.8rem; padding:clamp(.75rem,2vw,2rem)}
+.viewer-image {overflow:auto;touch-action:pan-y pinch-zoom}
+.viewer-image img {width:100%;height:100%;object-fit:contain}
+.viewer-image.enlarged {touch-action:auto}
+.viewer-image.enlarged img {width:max(150%,1050px);max-width:none;height:auto}
+@media (max-height:440px) { .viewer-layout>p {display:none}.viewer-layout {gap:.25rem;padding:.25rem 1rem;grid-template-rows:auto minmax(0,1fr) auto} }
+.workflow-preview {
+  background: linear-gradient(145deg, #eef2ff, #f8fafc);
+  color: #1e1b4b;
+  padding: clamp(1rem, 3vw, 2rem);
+  width: 100%;
+  text-align: left;
+}
+.workflow-label {
+  color: #4338ca;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.workflow-title { font-size: clamp(1.12rem, 2vw, 1.55rem); font-weight:700; margin: .25rem 0 .75rem; }
+.workflow-preview ol { list-style: decimal; padding-inline-start: 1.35rem; font-size: .88rem; }
+.workflow-preview li { padding: .3rem 0; }
+.viewer .workflow-preview { border-radius: .875rem; margin: auto; max-width: 55rem; }
+.viewer .workflow-preview ol { font-size: 1rem; }
+.viewer .enlarged .workflow-preview { font-size: 1.25rem; }
+.viewer .enlarged .workflow-title { font-size: 1.9rem; }
+.viewer .enlarged .workflow-preview ol { font-size: 1.3rem; }

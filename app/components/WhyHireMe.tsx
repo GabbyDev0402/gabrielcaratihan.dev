@@ -41,7 +41,7 @@ const pillars: PillarItem[] = [
     title: "I focus on measurable ROI.",
     description:
       "I don't measure success by lines of code written. I measure success by hours saved each week, reductions in manual errors, instant report generation, and eliminating administrative overhead.",
-    highlight: "80%+ time saved • <10s task throughput • Instant reporting",
+    highlight: "Attendance tracking • Grade syncing • Instant reports",
     icon: TrendingUp,
   },
   {
@@ -133,7 +133,7 @@ export default function WhyHireMe() {
             href="#contact"
             className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-md shadow-indigo-500/20 transition-all"
           >
-            <span>Book a Free Workflow Review</span>
+            <span>Request a Free Review</span>
             <ArrowRight className="w-4 h-4" />
           </a>
         </div>

@@ -10,9 +10,9 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Gabriel Caratihan | Business Automation Engineer & Custom Web Portal Specialist",
+  title: "Gabriel Caratihan | Custom Web Portals & Automation",
   description:
-    "I build custom web portals that automate administrative processes, centralize data, and eliminate operational bottlenecks for schools and organizations.",
+    "Freelance web developer in the Philippines building custom portals, business websites, workflow automation and AI integrations for schools and businesses.",
   icons: {
     icon: "/icon.svg",
     shortcut: "/icon.svg",
@@ -32,9 +32,9 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Gabriel Caratihan | Business Automation Engineer",
     description:
-      "Replacing Spreadsheets, Paperwork, and Manual Workflows with Custom Business Systems.",
+      "Explore three custom web portals I built for school operations, library lending and student portfolios.",
     type: "website",
-    url: "https://github.com/GabbyDev0402",
+    url: "https://gabrielcaratihan-dev.netlify.app/",
   },
 };
 
