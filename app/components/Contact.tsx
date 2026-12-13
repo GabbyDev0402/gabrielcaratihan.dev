@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { ArrowUpRight, Send } from "lucide-react";
 
+const email = "gabrielcaratihan.dev@gmail.com";
 const linkedin = "https://www.linkedin.com/in/gabriel-caratihan/";
 
 export default function Contact() {
@@ -34,6 +35,7 @@ export default function Contact() {
           <p className="uppercase tracking-widest text-indigo-700 text-xs font-bold">Get in touch</p>
           <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">What would you like to build?</h2>
           <p className="text-lg text-slate-600 leading-relaxed">Tell me what takes up your team’s time and what you want to change. I’ll reply by email with questions and a suggested next step.</p>
+          <a className="block text-indigo-700 font-semibold break-all hover:underline" href={"mailto:" + email}>{email}</a>
           <a className="inline-flex items-center gap-1 font-semibold text-indigo-700 hover:underline" href={linkedin} target="_blank" rel="noopener noreferrer">Connect on LinkedIn <ArrowUpRight size={17} /></a>
         </div>
         {status === "sent" ? (
@@ -53,7 +55,7 @@ export default function Contact() {
             <label>Project details<textarea name="message" rows={5} required maxLength={4000} placeholder="What should the website or tool do? Who will use it?" /></label>
             <label className="flex items-center gap-2"><input type="checkbox" name="meeting" checked={meeting} onChange={e => setMeeting(e.target.checked)} value="Requested" /> Request an introductory call</label>
             {meeting && <label>Preferred times and time zone<input required name="availability" maxLength={200} placeholder="Tuesdays, 2–4 pm Manila time" /><small className="font-normal">We’ll agree on a time by email.</small></label>}
-            {status === "error" && <p role="alert" className="text-red-800">I couldn’t confirm delivery. Please retry or <a className="underline" href={linkedin}>contact me on LinkedIn</a>.</p>}
+            {status === "error" && <p role="alert" className="text-red-800">I couldn’t confirm delivery. Please retry or <a className="underline" href={"mailto:" + email}>email me directly</a>.</p>}
             <button type="submit" disabled={status === "sending"} className="bg-indigo-600 text-white inline-flex gap-2 items-center rounded-xl px-6 py-3 font-semibold hover:bg-indigo-700 disabled:opacity-60"><Send size={18} /> {status === "sending" ? "Sending…" : "Send inquiry"}</button>
           </form>
         )}

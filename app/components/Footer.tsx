@@ -1,4 +1,5 @@
 import GithubIcon from "./icons/GithubIcon";
+import { Mail } from "lucide-react";
 
 export default function Footer() {
   return (
@@ -22,6 +23,13 @@ export default function Footer() {
             >
               <GithubIcon className="w-4 h-4" />
               GitHub
+            </a>
+            <a
+              href="mailto:gabrielcaratihan.dev@gmail.com"
+              className="text-slate-400 hover:text-white transition-colors flex items-center gap-1.5"
+            >
+              <Mail className="w-4 h-4" />
+              Email
             </a>
           </div>
         </div>
